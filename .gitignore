@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Answers of the chain and the web that the comparison of the mock with the app keeps, and its output
+tools/compare/.cache/
+tools/compare/.out/

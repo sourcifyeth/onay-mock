@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["src/data/cases/real", "src/data/cases/app", "src/data/chains.json"],
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 120
+}

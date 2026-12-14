@@ -1,0 +1,2 @@
+# Supply chain rule, as in sourcifyeth/onay: a release must be seven days old before pnpm takes it.
+minimumReleaseAge: 10080 # minutes = 7 days
