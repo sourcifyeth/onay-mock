@@ -8,7 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
-  // relative asset paths, so the build also works under github.io/onay/
+  // relative asset paths, so the build works at the root of a domain and under a path
   base: './',
   plugins: [react(), tailwindcss()],
   // five pages: the whole mock, the simulation step alone to share, the review page with its cases, the app window with tabs, and the address badges
