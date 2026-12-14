@@ -1,7 +1,7 @@
 // Runs the app webview on the request of a mock case, with the chain as it was at the block of the
 // case, and compares what the app shows with what the mock shows:
 // `node run.mjs [--adopt] [--out dir] [case id ...]`.
-// Both pages must run already: `vite` in `app/` (port 1420) and `vite --port 5199` in `mock/`. The
+// Both pages must run already: `vite` in `app/` of sourcifyeth/onay (port 1420) and `vite --port 5199` here. The
 // Tauri side is a fake (fake-tauri.js), and `world.mjs` answers the chain questions from an archive
 // RPC. The keys come from the environment: DRPC_API_KEY, ETHERSCAN_API_KEY. The browser is not a
 // package of this repo: PLAYWRIGHT_DIR is a folder with `playwright-core` in its `node_modules`,
@@ -31,7 +31,7 @@ const CHROME =
     '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell'
 const CASES = process.env.CASES_DIR ?? resolve(here, '../../src/data/cases/real')
 const APP = process.env.APP_URL ?? 'http://localhost:1420/'
-// the mock runs too: `vite --port 5199` in `mock/`
+// the mock runs too: `vite --port 5199` in this repo
 const MOCK = process.env.MOCK_URL ?? 'http://localhost:5199/swap.html'
 const WEB = resolve(here, '.cache/web')
 const OVERLAYS = resolve(here, '../../src/data/cases/app')

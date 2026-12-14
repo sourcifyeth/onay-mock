@@ -1,17 +1,20 @@
 // Makes the data file of a mock case from one real transaction: `node make.mjs [case id ...]`.
 // It reads the transaction and its traces from an RPC, the source code facts from Sourcify,
 // Etherscan and Blockscout, the Clear Signing rendering from the real library and the real registry,
-// and the prices of that moment from DefiLlama. The result goes to `mock/src/data/cases/real/<id>.json`.
+// and the prices of that moment from DefiLlama. The result goes to `src/data/cases/real/<id>.json`.
 // The keys come from the environment: ETHERSCAN_API_KEY, BLOCKSCOUT_PRO_API_KEY, DRPC_API_KEY.
+// The `ethers` package and the Clear Signing library come from the app, in a clone of
+// sourcifyeth/onay. `ONAY_APP_DIR` is the `app` folder of that clone. The default is `../onay/app`,
+// next to the root of this repo.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { definitions } from './definitions.mjs'
 
-// ethers and the Clear Signing library are packages of the app
 const here = dirname(fileURLToPath(import.meta.url))
-const require = createRequire(resolve(here, '../../../app/package.json'))
+const APP_DIR = resolve(process.env.ONAY_APP_DIR ?? resolve(here, '../../../onay/app'))
+const require = createRequire(resolve(APP_DIR, 'package.json'))
 const {
   Interface,
   JsonRpcProvider,

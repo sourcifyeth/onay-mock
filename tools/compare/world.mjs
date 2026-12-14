@@ -2,6 +2,8 @@
 // `chain_request`; this module answers them from an archive RPC, pinned to that block. For a case
 // that is a transaction, the state is the one just before the transaction: the values of the
 // prestate trace come first, and the block before gives the rest. Each answer is kept on disk.
+// The `ethers` package comes from the app, in a clone of sourcifyeth/onay. `ONAY_APP_DIR` is the
+// `app` folder of that clone. The default is `../onay/app`, next to the root of this repo.
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -9,8 +11,8 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-// ethers is a package of the app
-const { keccak256 } = createRequire(resolve(here, '../../../app/package.json'))('ethers')
+const APP_DIR = resolve(process.env.ONAY_APP_DIR ?? resolve(here, '../../../onay/app'))
+const { keccak256 } = createRequire(resolve(APP_DIR, 'package.json'))('ethers')
 const CACHE = resolve(here, '.cache')
 const RPC = `https://lb.drpc.org/ethereum/${process.env.DRPC_API_KEY}`
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
