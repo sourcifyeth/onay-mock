@@ -13,6 +13,7 @@ The mock is a Vite, React and TypeScript app with no server. Each page is one HT
 - `swap.html`: the review page. It shows cases: real transactions from Ethereum mainnet, and signature requests that are rebuilt from the transaction that used the signature.
 - `frame.html`: the app window, with the tab row, the home page, one tab for each request, and the settings. Its sidebar plays the site that sends a request, the wallet that answers, and the state of the machine.
 - `addresses.html`: the gallery of the address badges, the address card and the address poisoning warning.
+- `pastes.html`: test requests to paste into the app ("Check a request yourself"), on chains other than Ethereum Mainnet. The requests are in `src/data/pastes.ts`.
 - `simulation.html`: the simulation step alone, as a page to share.
 - `privacy.html`: the privacy policy of the Onay browser extension, a static file in `public/`.
 

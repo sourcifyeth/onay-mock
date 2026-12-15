@@ -8,7 +8,7 @@ The one place of the Onay project where vibecoding is allowed. An idea gets its 
 
 ## Layout
 
-- `index.html`, `first.html`, `swap.html`, `frame.html`, `addresses.html`, `simulation.html`: the pages, each with its entry file in `src/`. `vite.config.ts` lists them. A new page needs an entry there, and an entry in `views.ts`, so that the first page (`index.html`) lists it with the date of its last change.
+- `index.html`, `first.html`, `swap.html`, `frame.html`, `addresses.html`, `pastes.html`, `simulation.html`: the pages, each with its entry file in `src/`. `vite.config.ts` lists them. A new page needs an entry there, and an entry in `views.ts`, so that the first page (`index.html`) lists it with the date of its last change.
 - `src/components/`: the React components. `review/` is the review page, `frame/` the app window, `address/` the address badges.
 - `src/data/`: the data of the mock. `cases/real/` and `cases/app/` are files that the tools write, and `chains.json` too. Do not edit them by hand and do not format them (`.oxfmtrc.json` leaves them out).
 - `tools/`: the scripts that make the data. `tools/cases/` and `tools/compare/` need a clone of `sourcifyeth/onay` (`ONAY_APP_DIR`, default `../onay/app`).

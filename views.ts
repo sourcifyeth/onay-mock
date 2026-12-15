@@ -34,6 +34,13 @@ const PAGES: { file: string; path: string; title: string; about: string }[] = [
       'The gallery of the address badges, the address card and the address poisoning warning, with the variants that were compared.',
   },
   {
+    file: 'pastes.html',
+    path: 'pastes.html',
+    title: 'Requests to paste',
+    about:
+      'Test requests for the paste page of the app, on chains other than Ethereum Mainnet. Each one has a button that copies it.',
+  },
+  {
     file: 'simulation.html',
     path: 'simulation.html',
     title: 'Simulation step',

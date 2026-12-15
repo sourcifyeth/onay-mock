@@ -22,6 +22,7 @@ export default defineConfig({
         swap: resolve(root, 'swap.html'),
         frame: resolve(root, 'frame.html'),
         addresses: resolve(root, 'addresses.html'),
+        pastes: resolve(root, 'pastes.html'),
       },
     },
   },
