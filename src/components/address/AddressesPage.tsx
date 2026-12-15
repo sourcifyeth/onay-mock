@@ -1,7 +1,9 @@
 // A gallery for the review of the user: how an address shows at each place of the app, in each
 // state, and the card of its hover. The book is in memory, so each form works.
 import type { ReactNode } from 'react'
+import { WarningIcon } from '../Icons'
 import { OnayLogo } from '../OnayLogo'
+import { CheckMark } from '../cases/marks'
 import { Alert } from '../review/parts'
 import { Address } from './Address'
 import { AddressCard } from './Card'
@@ -10,6 +12,7 @@ import { BlockedBadge, BookBadge, LookAlikeBadge, TrustedBadge, UnknownBadge } f
 import { AddressStyleContext, type Cue, type Place } from './style'
 import {
   DAI,
+  FAKE_USDC,
   LOOKALIKE,
   NICK,
   OLD_FRIEND,
@@ -163,6 +166,139 @@ const MIXES: { cue: Cue; place: Place; label: string; about: string }[] = [
   { cue: 'chip', place: 'top-right', label: 'M4 · H6 + P3', about: 'Grey field, badge on its top right corner.' },
   { cue: 'outline', place: 'after', label: 'M5 · H7 + P4', about: 'Frame, badge at the end.' },
   { cue: 'caret', place: 'before', label: 'M6 · H8 + P1', about: 'Badge in front, small arrow at the end.' },
+]
+
+/** where the name of a token shows in the "Contract" section */
+type TokenPlace = 'none' | 'field' | 'symbol' | 'title' | 'line' | 'chip'
+
+/** a made-up icon of USDC, so that the gallery loads nothing from the network */
+const UsdcIcon = ({ size = 'h-5 w-5' }: { size?: string }) => (
+  <svg viewBox="0 0 20 20" className={`inline-block shrink-0 ${size}`} aria-hidden>
+    <circle cx="10" cy="10" r="10" fill="#2775ca" />
+    <path
+      d="M12.6 7.6c-.3-.9-1.2-1.4-2.6-1.4-1.500 0-2.500.700-2.500 1.800 0 2.500 5.200 1.200 5.200 3.900 0 1.200-1.100 1.900-2.700 1.900-1.500 0-2.500-.600-2.800-1.600M10 4.700v1.500M10 13.800v1.500"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+    />
+  </svg>
+)
+
+const ProxyPill = () => (
+  <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold tracking-wide text-gray-700 uppercase ring-1 ring-gray-300">
+    Proxy
+  </span>
+)
+
+const SourceMark = ({ verified }: { verified: boolean }) =>
+  verified ? (
+    <span className="flex items-center gap-1 text-sm font-medium text-green-700">
+      <CheckMark className="h-4 w-4" />
+      Source code verified
+    </span>
+  ) : (
+    <span className="flex items-center gap-1.5 text-sm font-medium text-amber-700">
+      <WarningIcon className="h-4 w-4 shrink-0" />
+      Source code not verified
+    </span>
+  )
+
+/** the head of the "Contract" section, as the review page draws it */
+function ContractHead({
+  place,
+  address = USDC,
+  contract = 'FiatTokenProxy',
+  proxy = true,
+  verified = true,
+  note,
+}: {
+  place: TokenPlace
+  address?: string
+  /** the name in the verified source code */
+  contract?: string
+  proxy?: boolean
+  verified?: boolean
+  note?: ReactNode
+}) {
+  const head = (
+    <>
+      {proxy && <ProxyPill />}
+      <SourceMark verified={verified} />
+    </>
+  )
+  return (
+    <div className="rounded-2xl bg-white px-5 py-5 shadow-[0_10px_30px_-14px_rgba(7,30,82,0.22)]">
+      <p className="pb-3 text-sm font-semibold text-gray-900">Contract</p>
+      {note}
+      {place === 'title' ? (
+        <>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <UsdcIcon size="h-6 w-6" />
+            <span className="text-lg font-semibold text-gray-900">USD Coin (USDC)</span>
+            <span className="rounded-md bg-cerulean-blue-100 px-2 py-0.5 text-xs font-semibold tracking-wide text-cerulean-blue-700 uppercase">
+              Token
+            </span>
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1.5 text-sm text-gray-600">
+            Contract <span className="font-medium text-gray-900">{contract}</span>
+            {head}
+          </p>
+        </>
+      ) : (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {place === 'chip' && (
+            <span className="flex items-center gap-1.5 rounded-full bg-gray-100 py-0.5 pr-2.5 pl-1 text-sm font-semibold text-gray-900 ring-1 ring-gray-200">
+              <UsdcIcon />
+              USDC
+            </span>
+          )}
+          <span className="text-lg font-semibold text-gray-900">{contract}</span>
+          {head}
+        </p>
+      )}
+      <p className="pt-2 leading-relaxed">
+        {place === 'symbol' ? (
+          <Address address={address} look="big" full own="USDC" ownTitle="The symbol that the PQ1 token list gives" />
+        ) : (
+          <Address address={address} look="big" full named={place !== 'field'} />
+        )}
+      </p>
+      {place === 'line' && (
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-2.5 text-sm text-gray-600">
+          <span className="text-gray-500">Token</span>
+          <UsdcIcon />
+          <span className="font-medium text-gray-900">USD Coin (USDC)</span>
+          <span className="text-xs text-gray-500">· the name that the PQ1 token list gives</span>
+        </p>
+      )}
+    </div>
+  )
+}
+
+const TOKEN_PLACES: { place: TokenPlace; label: string; about: string }[] = [
+  { place: 'none', label: 'T1 · today', about: 'No name of the token. The title is the name in the source code.' },
+  {
+    place: 'field',
+    label: 'T2 · name in the field',
+    about: 'The name that a token list gives stands in the grey field, as for an address of your Address Book.',
+  },
+  { place: 'symbol', label: 'T3 · symbol in the field', about: 'Only the symbol stands in the field.' },
+  {
+    place: 'title',
+    label: 'T4 · token as the title',
+    about: 'The token is the title of the section. The name of the source code goes to a second line.',
+  },
+  {
+    place: 'line',
+    label: 'T5 · a line of its own',
+    about: 'A line below the address names the token and the list that gives the name.',
+  },
+  {
+    place: 'chip',
+    label: 'T6 · pill before the title',
+    about: 'The icon and the symbol of the token stand before the name of the source code.',
+  },
 ]
 
 /** the rows of the simulation, as the review page writes them */
@@ -523,6 +659,73 @@ export function AddressesPage() {
       </header>
 
       <main className="mx-auto flex max-w-[1120px] flex-col gap-6 px-6">
+        <Block
+          title="New · T · The name of a token in the “Contract” section"
+          about={
+            <>
+              The contract of the request is USDC. Its source code names it “FiatTokenProxy”, which tells a user little.
+              The token lists of the user hold its name and its symbol. The name comes from a list, never from the
+              answer of the contract. Move the pointer on the address: the card names each list and what it says.
+            </>
+          }
+        >
+          <Variants>
+            {TOKEN_PLACES.map(({ place, label, about }) => (
+              <Variant key={place} label={label} about={about}>
+                <ContractHead place={place} />
+              </Variant>
+            ))}
+          </Variants>
+        </Block>
+
+        <Block
+          title="New · T · Four contracts with T2"
+          about="The same rule for each contract: a name shows in the field only if your Address Book or a trusted list gives it."
+        >
+          <Variants>
+            <Variant
+              label="T2 · a token on a list"
+              about="Two lists name it. The field shows the name of the first list, and the card shows both."
+            >
+              <ContractHead place="field" />
+            </Variant>
+            <Variant
+              label="T2 · a list with no name"
+              about="DAI is on a list that only says that it is a token. The seal shows, and no name."
+            >
+              <ContractHead place="field" address={DAI} contract="Dai" proxy={false} />
+            </Variant>
+            <Variant
+              label="T2 · a contract, not a token"
+              about="The Uniswap deployments list names the router. It shows in the same way."
+            >
+              <ContractHead place="field" address={ROUTER} contract="UniswapV2Router02" proxy={false} />
+            </Variant>
+            <Variant
+              label="T2 · a token that copies the name"
+              about="No list has this address. Its own code answers “USD Coin (USDC)”. The field shows no name. The amber box is a new idea."
+            >
+              <ContractHead
+                place="field"
+                address={FAKE_USDC}
+                contract="Unknown contract"
+                proxy={false}
+                verified={false}
+                note={
+                  <Alert tone="amber" className="mb-3">
+                    <b className="font-semibold">
+                      This contract calls itself “USD Coin (USDC)”, and no token list of yours has it.
+                    </b>
+                    <span className="block pt-0.5 text-xs text-gray-600">
+                      Your lists have a USDC at another address. Any contract can give any name.
+                    </span>
+                  </Alert>
+                }
+              />
+            </Variant>
+          </Variants>
+        </Block>
+
         <Block
           title="New · H · How an address shows that a hover opens its card"
           about="Ten ways. Each box shows the same addresses: one from your Address Book, one with a name from a trusted list, a token on a list, an unknown address, a look-alike, and one on a block list. The badge stays in front in all of them. A look-alike keeps its wavy red line."
