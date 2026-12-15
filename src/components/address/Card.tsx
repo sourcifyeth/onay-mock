@@ -145,9 +145,14 @@ function Form({
 export function AddressCard({
   address,
   lists = false,
+  code,
+  codeNote,
   onDone,
 }: {
   address: string
+  /** the name of the contract in its source code, and whose claim it is */
+  code?: string | null
+  codeNote?: string
   /** the card of an address that is not known also offers the lists of the user */
   lists?: boolean
   /** the card changed the book: the form is gone, so the focus is gone too */
@@ -255,6 +260,14 @@ export function AddressCard({
               <ListLine key={hit.list} hit={hit} onRemove={() => removeFromList(ownId(hit.list), address)} />
             ))}
           </ul>
+        </div>
+      )}
+
+      {code && (
+        <div>
+          <p className="text-xs text-gray-500">Name in the source code</p>
+          <p className="text-[13px] leading-snug font-medium break-words text-gray-900">{code}</p>
+          {codeNote && <p className="pt-0.5 text-xs leading-snug text-gray-500">{codeNote}</p>}
         </div>
       )}
 

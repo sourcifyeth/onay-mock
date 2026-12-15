@@ -265,8 +265,15 @@ export const referenceText = (alike: Reference) =>
 /** a label of a list that works as a name. A list of the user has no label, and "token" names nothing. */
 const isName = (label: string) => label !== '' && label.toLowerCase() !== 'token'
 
+/** the first trusted list that gives a name to the address. Null: no list names it. */
+export const namingHit = (trusted: ListHit[]): ListHit | null => trusted.find((hit) => isName(hit.label)) ?? null
+
 /** the name that a trusted list gives to the address. Null: no list names it. */
-export const listName = (trusted: ListHit[]): string | null => trusted.find((hit) => isName(hit.label))?.label ?? null
+export const listName = (trusted: ListHit[]): string | null => namingHit(trusted)?.label ?? null
+
+/** whose claim the name of a list is, for a hover */
+export const listNameTitle = (hit: ListHit) =>
+  `The name that the list “${hit.list}” gives to this address. Onay did not check it on this machine.`
 
 /** what a list says about the address, in words. Empty: the list only holds it. */
 export const hitText = (hit: ListHit): string =>
