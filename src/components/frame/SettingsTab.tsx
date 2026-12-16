@@ -1,8 +1,9 @@
-// The settings, in eight sections. A list on the left picks the section, so that no setting is at
+// The settings, in nine sections. A list on the left picks the section, so that no setting is at
 // the end of one long page. In a narrow window the list is a row above the section.
 import type { AppState, SettingsSection } from './state'
 import { Chains } from './settings/Chains'
 import { AddressBook, Lists } from './settings/Lists'
+import { Logs } from './settings/Logs'
 import { AppSection, Browser, ClearSigning } from './settings/Others'
 import { Rpcs } from './settings/Rpcs'
 import { Sources } from './settings/Sources'
@@ -15,6 +16,7 @@ const SECTIONS: { id: SettingsSection; name: string }[] = [
   { id: 'lists', name: 'Lists' },
   { id: 'clear-signing', name: 'Clear Signing' },
   { id: 'browser', name: 'Browser' },
+  { id: 'logs', name: 'Logs' },
   { id: 'app', name: 'App' },
 ]
 
@@ -61,6 +63,7 @@ export function SettingsTab({
         {section === 'lists' && <Lists />}
         {section === 'clear-signing' && <ClearSigning app={app} onApp={onApp} />}
         {section === 'browser' && <Browser app={app} onApp={onApp} />}
+        {section === 'logs' && <Logs app={app} />}
         {section === 'app' && <AppSection app={app} />}
       </div>
     </div>

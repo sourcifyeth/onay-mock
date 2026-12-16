@@ -34,6 +34,8 @@ export interface Issue {
   run?: () => void
   /** starts the Helios client of the chain again */
   retry?: () => void
+  /** opens the log, for a problem whose full reason is there */
+  log?: () => void
 }
 
 /** a step of the setup that is still open */
@@ -203,6 +205,7 @@ export function homeOf({ app, tabs, onApp, onSelect, onExample }: HomeProps): Ho
       retry: () => onApp({ ...app, chain: 'synced' }),
       action: 'Open the chains',
       run: () => go('chains'),
+      log: () => go('logs'),
     })
   }
   if (app.update) {

@@ -16,7 +16,16 @@ export interface RequestTab {
   checks: { chain: boolean; source: boolean }
 }
 
-export type SettingsSection = 'rpcs' | 'chains' | 'sources' | 'book' | 'lists' | 'clear-signing' | 'browser' | 'app'
+export type SettingsSection =
+  | 'rpcs'
+  | 'chains'
+  | 'sources'
+  | 'book'
+  | 'lists'
+  | 'clear-signing'
+  | 'browser'
+  | 'logs'
+  | 'app'
 
 /** the tab that the window shows: the home page, the settings, the paste page, or a request */
 export type Active =
@@ -102,6 +111,8 @@ export interface AppState {
   etherscanKey: boolean
   blockscoutKey: boolean
   update: boolean
+  /** the variant of the Logs section: with the lines of the log, or with the buttons alone */
+  logs: 'lines' | 'buttons'
   /** the steps of the setup that the user closed without doing them */
   dismissed: SetupStep[]
 }

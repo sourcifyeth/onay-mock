@@ -75,6 +75,11 @@ export function Alerts({ home }: { home: Home }) {
               ) : (
                 <span className={LINK}>{issue.action}</span>
               )}
+              {issue.log && (
+                <button className={LINK} onClick={issue.log}>
+                  See the log
+                </button>
+              )}
             </li>
           ))}
         </ul>

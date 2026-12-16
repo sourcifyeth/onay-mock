@@ -24,6 +24,7 @@ const FIRST_START: AppState = {
   etherscanKey: false,
   blockscoutKey: false,
   update: false,
+  logs: 'lines',
   dismissed: [],
 }
 
@@ -56,7 +57,10 @@ const STATES: Record<string, { app: AppState; tabs: RequestTab[] }> = {
 }
 
 // A link can ask for a state of the machine, for example `?state=first`.
-const START = STATES[new URLSearchParams(window.location.search).get('state') ?? ''] ?? STATES.ready
+const QUERY = new URLSearchParams(window.location.search)
+const START = STATES[QUERY.get('state') ?? ''] ?? STATES.ready
+// `?open=logs` opens the Logs section of the settings.
+const START_TAB: Active = QUERY.get('open') === 'logs' ? { kind: 'settings', section: 'logs' } : { kind: 'home' }
 
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
@@ -98,7 +102,7 @@ function Option({ name, children }: { name: string; children: ReactNode }) {
 export function FramePage() {
   const [app, setApp] = useState<AppState>(START.app)
   const [tabs, setTabs] = useState<RequestTab[]>(START.tabs)
-  const [active, setActive] = useState<Active>({ kind: 'home' })
+  const [active, setActive] = useState<Active>(START_TAB)
   const [pasteOpen, setPasteOpen] = useState(false)
   const [width, setWidth] = useState(960)
   const [slow, setSlow] = useState(true)
@@ -306,6 +310,19 @@ export function FramePage() {
             <Check checked={app.update} onChange={(update) => setApp({ ...app, update })}>
               a newer release exists
             </Check>
+          </Option>
+          <Option name="logs section of the settings">
+            <Pick
+              value={app.logs}
+              options={[
+                ['lines', 'with the lines'],
+                ['buttons', 'only buttons'],
+              ]}
+              onChange={(logs) => {
+                setApp({ ...app, logs })
+                setActive({ kind: 'settings', section: 'logs' })
+              }}
+            />
           </Option>
           <Option name="window width">
             <Pick
