@@ -59,8 +59,8 @@ const STATES: Record<string, { app: AppState; tabs: RequestTab[] }> = {
 // A link can ask for a state of the machine, for example `?state=first`.
 const QUERY = new URLSearchParams(window.location.search)
 const START = STATES[QUERY.get('state') ?? ''] ?? STATES.ready
-// `?open=logs` opens the Logs section of the settings.
-const START_TAB: Active = QUERY.get('open') === 'logs' ? { kind: 'settings', section: 'logs' } : { kind: 'home' }
+// `?open=about` opens the About section of the settings.
+const START_TAB: Active = QUERY.get('open') === 'about' ? { kind: 'settings', section: 'about' } : { kind: 'home' }
 
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
@@ -169,7 +169,7 @@ export function FramePage() {
           onSelect={select}
           onClose={close}
         />
-        <TabReset tab={activeKey} />
+        <TabReset tab={active.kind === 'settings' ? `settings ${active.section}` : activeKey} />
         {/* the home page draws up to the edge of the window */}
         <main className={active.kind === 'home' ? '' : 'px-6 py-8 @min-[800px]:px-12'}>
           {active.kind === 'home' && (
@@ -184,6 +184,7 @@ export function FramePage() {
           {active.kind === 'paste' && <PasteTab onCheck={(caseId) => send(caseId, true)} />}
           {active.kind === 'settings' && (
             <SettingsTab
+              part={active.kind === 'settings' ? active.part : undefined}
               section={active.section}
               app={app}
               onApp={setApp}
@@ -311,7 +312,7 @@ export function FramePage() {
               a newer release exists
             </Check>
           </Option>
-          <Option name="logs section of the settings">
+          <Option name="logs in the settings">
             <Pick
               value={app.logs}
               options={[
@@ -320,7 +321,7 @@ export function FramePage() {
               ]}
               onChange={(logs) => {
                 setApp({ ...app, logs })
-                setActive({ kind: 'settings', section: 'logs' })
+                setActive({ kind: 'settings', section: 'about', part: 'logs' })
               }}
             />
           </Option>

@@ -205,7 +205,7 @@ export function homeOf({ app, tabs, onApp, onSelect, onExample }: HomeProps): Ho
       retry: () => onApp({ ...app, chain: 'synced' }),
       action: 'Open the chains',
       run: () => go('chains'),
-      log: () => go('logs'),
+      log: () => onSelect({ kind: 'settings', section: 'about', part: 'logs' }),
     })
   }
   if (app.update) {

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { logLines, reportText, type Level, type LogLine } from '../../../data/logs'
 import { copyText } from '../../review/parts'
 import type { AppState } from '../state'
-import { BUTTON, Card, PageTitle, PLAIN, QUIET } from './parts'
+import { BUTTON, Card, PLAIN, QUIET } from './parts'
 
 const LEVEL: Record<Level, { dot: string; text: string; name: string }> = {
   info: { dot: 'bg-gray-300', text: 'text-gray-700', name: 'information' },
@@ -127,17 +127,12 @@ export function Logs({ app }: { app: AppState }) {
     </div>
   )
 
-  return (
-    <>
-      <PageTitle title="Logs" />
-      {app.logs === 'lines' ? (
-        <Card title="Last 7 days" note={<Filter problems={problems} onChange={setProblems} />}>
-          {deleted ? <p className="text-sm text-gray-600">The log is empty.</p> : <Lines lines={shown} />}
-          <div className="pt-4">{buttons}</div>
-        </Card>
-      ) : (
-        <Card>{buttons}</Card>
-      )}
-    </>
+  return app.logs === 'lines' ? (
+    <Card title="Logs" note={<Filter problems={problems} onChange={setProblems} />}>
+      {deleted ? <p className="text-sm text-gray-600">The log is empty.</p> : <Lines lines={shown} />}
+      <div className="pt-4">{buttons}</div>
+    </Card>
+  ) : (
+    <Card title="Logs">{buttons}</Card>
   )
 }
