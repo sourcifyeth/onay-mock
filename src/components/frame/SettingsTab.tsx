@@ -1,9 +1,9 @@
-// The settings, in eight sections. A list on the left picks the section, so that no setting is at
+// The settings, in seven sections. A list on the left picks the section, so that no setting is at
 // the end of one long page. In a narrow window the list is a row above the section.
 import type { AppState, SettingsSection } from './state'
 import { Chains } from './settings/Chains'
 import { AddressBook, Lists } from './settings/Lists'
-import { AppSection, Browser, ClearSigning } from './settings/Others'
+import { About, ClearSigning } from './settings/Others'
 import { Rpcs } from './settings/Rpcs'
 import { Sources } from './settings/Sources'
 
@@ -14,17 +14,18 @@ const SECTIONS: { id: SettingsSection; name: string }[] = [
   { id: 'book', name: 'Address Book' },
   { id: 'lists', name: 'Lists' },
   { id: 'clear-signing', name: 'Clear Signing' },
-  { id: 'browser', name: 'Browser' },
-  { id: 'app', name: 'App' },
+  { id: 'about', name: 'About' },
 ]
 
 export function SettingsTab({
   section,
+  part,
   app,
   onApp,
   onSection,
 }: {
   section: SettingsSection
+  part?: 'logs'
   app: AppState
   onApp: (next: AppState) => void
   onSection: (section: SettingsSection) => void
@@ -60,8 +61,7 @@ export function SettingsTab({
         {section === 'book' && <AddressBook onLists={() => onSection('lists')} />}
         {section === 'lists' && <Lists />}
         {section === 'clear-signing' && <ClearSigning app={app} onApp={onApp} />}
-        {section === 'browser' && <Browser app={app} onApp={onApp} />}
-        {section === 'app' && <AppSection app={app} />}
+        {section === 'about' && <About app={app} part={part} onApp={onApp} />}
       </div>
     </div>
   )

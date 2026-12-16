@@ -24,6 +24,7 @@ const FIRST_START: AppState = {
   etherscanKey: false,
   blockscoutKey: false,
   update: false,
+  logs: 'lines',
   dismissed: [],
 }
 
@@ -51,11 +52,15 @@ const STATES: Record<string, { app: AppState; tabs: RequestTab[] }> = {
   first: { app: FIRST_START, tabs: [] },
   pairing: { app: { ...FIRST_START, extension: 'pairing' }, tabs: START_TABS },
   limited: { app: { ...FIRST_START, extension: 'connected', chain: 'limited' }, tabs: START_TABS },
+  failed: { app: { ...FIRST_START, extension: 'connected', chain: 'failed' }, tabs: START_TABS },
   done: { app: ALL_SET, tabs: START_TABS },
 }
 
 // A link can ask for a state of the machine, for example `?state=first`.
-const START = STATES[new URLSearchParams(window.location.search).get('state') ?? ''] ?? STATES.ready
+const QUERY = new URLSearchParams(window.location.search)
+const START = STATES[QUERY.get('state') ?? ''] ?? STATES.ready
+// `?open=about` opens the About section of the settings.
+const START_TAB: Active = QUERY.get('open') === 'about' ? { kind: 'settings', section: 'about' } : { kind: 'home' }
 
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
@@ -97,7 +102,7 @@ function Option({ name, children }: { name: string; children: ReactNode }) {
 export function FramePage() {
   const [app, setApp] = useState<AppState>(START.app)
   const [tabs, setTabs] = useState<RequestTab[]>(START.tabs)
-  const [active, setActive] = useState<Active>({ kind: 'home' })
+  const [active, setActive] = useState<Active>(START_TAB)
   const [pasteOpen, setPasteOpen] = useState(false)
   const [width, setWidth] = useState(960)
   const [slow, setSlow] = useState(true)
@@ -164,7 +169,7 @@ export function FramePage() {
           onSelect={select}
           onClose={close}
         />
-        <TabReset tab={activeKey} />
+        <TabReset tab={active.kind === 'settings' ? `settings ${active.section}` : activeKey} />
         {/* the home page draws up to the edge of the window */}
         <main className={active.kind === 'home' ? '' : 'px-6 py-8 @min-[800px]:px-12'}>
           {active.kind === 'home' && (
@@ -179,6 +184,7 @@ export function FramePage() {
           {active.kind === 'paste' && <PasteTab onCheck={(caseId) => send(caseId, true)} />}
           {active.kind === 'settings' && (
             <SettingsTab
+              part={active.kind === 'settings' ? active.part : undefined}
               section={active.section}
               app={app}
               onApp={setApp}
@@ -272,6 +278,7 @@ export function FramePage() {
                 ['synced', 'in sync'],
                 ['syncing', 'syncing'],
                 ['limited', 'rate limit'],
+                ['failed', 'no answer'],
               ]}
               onChange={(chain) => setApp({ ...app, chain })}
             />
@@ -304,6 +311,19 @@ export function FramePage() {
             <Check checked={app.update} onChange={(update) => setApp({ ...app, update })}>
               a newer release exists
             </Check>
+          </Option>
+          <Option name="logs in the settings">
+            <Pick
+              value={app.logs}
+              options={[
+                ['lines', 'with the lines'],
+                ['buttons', 'only buttons'],
+              ]}
+              onChange={(logs) => {
+                setApp({ ...app, logs })
+                setActive({ kind: 'settings', section: 'about', part: 'logs' })
+              }}
+            />
           </Option>
           <Option name="window width">
             <Pick

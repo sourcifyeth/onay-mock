@@ -16,12 +16,13 @@ export interface RequestTab {
   checks: { chain: boolean; source: boolean }
 }
 
-export type SettingsSection = 'rpcs' | 'chains' | 'sources' | 'book' | 'lists' | 'clear-signing' | 'browser' | 'app'
+export type SettingsSection = 'rpcs' | 'chains' | 'sources' | 'book' | 'lists' | 'clear-signing' | 'about'
 
 /** the tab that the window shows: the home page, the settings, the paste page, or a request */
 export type Active =
   | { kind: 'home' }
-  | { kind: 'settings'; section: SettingsSection }
+  /** `part`: the card of the section that comes into view */
+  | { kind: 'settings'; section: SettingsSection; part?: 'logs' }
   | { kind: 'paste' }
   | { kind: 'request'; id: string }
 
@@ -94,7 +95,7 @@ export type SetupStep = 'rpc' | 'auditors' | 'explorers'
 /** what the mock options set */
 export interface AppState {
   extension: 'connected' | 'pairing' | 'none'
-  chain: 'synced' | 'syncing' | 'limited'
+  chain: 'synced' | 'syncing' | 'limited' | 'failed'
   /** the providers that have a key of the user, in the order in which Onay uses them */
   providers: ProviderId[]
   customRpcs: CustomRpc[]
@@ -102,6 +103,8 @@ export interface AppState {
   etherscanKey: boolean
   blockscoutKey: boolean
   update: boolean
+  /** the variant of the logs in the About section: with the lines of the log, or with the buttons alone */
+  logs: 'lines' | 'buttons'
   /** the steps of the setup that the user closed without doing them */
   dismissed: SetupStep[]
 }
