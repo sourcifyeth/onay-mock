@@ -4,9 +4,7 @@ import { useState } from 'react'
 import { logLines, reportText, type Level, type LogLine } from '../../../data/logs'
 import { copyText } from '../../review/parts'
 import type { AppState } from '../state'
-import { BUTTON, Card, PageTitle, PLAIN, QUIET, Text } from './parts'
-
-const FOLDER = '~/Library/Logs/sh.onay.app'
+import { BUTTON, Card, PageTitle, PLAIN, QUIET } from './parts'
 
 const LEVEL: Record<Level, { dot: string; text: string; name: string }> = {
   info: { dot: 'bg-gray-300', text: 'text-gray-700', name: 'information' },
@@ -79,26 +77,6 @@ function Filter({ problems, onChange }: { problems: boolean; onChange: (problems
   )
 }
 
-const CONTENT: { title: string; items: string[] }[] = [
-  {
-    title: 'In the log',
-    items: [
-      'Start and end of the app, and its version',
-      'The state of each chain, and the messages of Helios',
-      'Each failed request, with its full reason and the host that it asked',
-      'Problems of the link to the browser',
-    ],
-  },
-  {
-    title: 'Never in the log',
-    items: [
-      'Your API keys: a URL shows only its host',
-      'Your addresses and your Address Book',
-      'What a site asked you to sign, and which site',
-    ],
-  },
-]
-
 export function Logs({ app }: { app: AppState }) {
   const [problems, setProblems] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -121,67 +99,45 @@ export function Logs({ app }: { app: AppState }) {
         {copied ? 'Copied' : 'Copy for a bug report'}
       </button>
       <button className={PLAIN}>Open the folder</button>
+      <span className="ml-auto">
+        {asking ? (
+          <span className="flex items-baseline gap-3 text-xs text-gray-700">
+            Delete all lines?
+            <button
+              className="cursor-pointer font-medium text-light-coral-700 hover:underline"
+              onClick={() => {
+                setDeleted(true)
+                setAsking(false)
+              }}
+            >
+              Delete
+            </button>
+            <button className={QUIET} onClick={() => setAsking(false)}>
+              keep
+            </button>
+          </span>
+        ) : (
+          !deleted && (
+            <button className={QUIET} onClick={() => setAsking(true)}>
+              delete the log
+            </button>
+          )
+        )}
+      </span>
     </div>
   )
 
   return (
     <>
-      <PageTitle title="Logs">What Onay did and what went wrong, in a file on this computer.</PageTitle>
+      <PageTitle title="Logs" />
       {app.logs === 'lines' ? (
         <Card title="Last 7 days" note={<Filter problems={problems} onChange={setProblems} />}>
           {deleted ? <p className="text-sm text-gray-600">The log is empty.</p> : <Lines lines={shown} />}
           <div className="pt-4">{buttons}</div>
         </Card>
       ) : (
-        <Card title="For a bug report">
-          <Text>Copy the log, or open its folder and attach the file. Read it before you send it.</Text>
-          {buttons}
-        </Card>
+        <Card>{buttons}</Card>
       )}
-
-      <Card title="What the log holds">
-        <Text>Onay never sends the log. You decide who gets it.</Text>
-        <div className="grid gap-x-8 gap-y-4 @min-[640px]:grid-cols-2">
-          {CONTENT.map(({ title, items }) => (
-            <div key={title}>
-              <h4 className="text-sm font-semibold text-gray-900">{title}</h4>
-              <ul className="list-disc pt-1 pl-4 text-sm leading-relaxed text-gray-600 marker:text-gray-300">
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-t border-gray-100 pt-3">
-          <p className="min-w-0 font-mono text-xs break-all text-gray-500">
-            {FOLDER} · {deleted ? '0 KB' : '84 KB'} of 10 MB at most
-          </p>
-          {asking ? (
-            <span className="flex items-baseline gap-3 text-xs text-gray-700">
-              Delete all lines?
-              <button
-                className="cursor-pointer font-medium text-light-coral-700 hover:underline"
-                onClick={() => {
-                  setDeleted(true)
-                  setAsking(false)
-                }}
-              >
-                Delete
-              </button>
-              <button className={QUIET} onClick={() => setAsking(false)}>
-                keep
-              </button>
-            </span>
-          ) : (
-            !deleted && (
-              <button className={QUIET} onClick={() => setAsking(true)}>
-                delete the log
-              </button>
-            )
-          )}
-        </div>
-      </Card>
     </>
   )
 }
